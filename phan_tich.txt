@@ -1,0 +1,14 @@
+Phân tích vấn đề
+
+Vì sao chỉ dùng System.out.println trong @Before không thể chặn method gốc?
+
+@Before Advice chỉ được thực thi trước method mục tiêu.
+
+Nếu trong Advice chỉ in log: System.out.println("!! TRUY CẬP BỊ TỪ CHỐI !!");
+
+chương trình chỉ: in log ra màn hình và tiếp tục chạy method bình thường
+
+Lý do:
+System.out.println() không tạo lỗi
+không dừng luồng chương trình
+=> method addProduct() vẫn được thực thi thành công.
